@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ethereal Wish | Artisanal Candle Celebration</title>
+  <!-- Google Fonts + main stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient orbs (background) -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="journey-app">
+    <div class="page-card">
+      <!-- PAGE 1: GREETING -->
+      <div id="page1" class="page active-page page-wrapper">
+        <div style="text-align: center">
+          <div class="journey-icon">🎉✨🌟</div>
+          <h1 class="greeting-title">Congratulations, Brave Soul!</h1>
+          <div class="subhead">Your beautiful new journey begins today</div>
+          <div class="card-text">Every step is a victory. Embrace the adventure with an open heart.</div>
+          <div class="inspire-grid">
+            <div class="milestone">✨ Courage</div>
+            <div class="milestone">🌱 Growth</div>
+            <div class="milestone">🌈 Wonder</div>
+          </div>
+          <div class="quote-box">“The journey of a thousand miles begins with a single step.” – Lao Tzu</div>
+        </div>
+      </div>
+
+      <!-- PAGE 2: PATH -->
+      <div id="page2" class="page page-wrapper">
+        <div style="text-align: center">
+          <div class="journey-icon">🗺️🧭💫</div>
+          <h1 class="greeting-title">Chart Your Path</h1>
+          <div class="subhead">Your compass: passion, resilience, and joy</div>
+          <div class="card-text">Each milestone is a victory. Celebrate your unique adventure.</div>
+          <div class="quote-box">✨ Trust the magic of new beginnings ✨</div>
+        </div>
+      </div>
+
+      <!-- PAGE 3: CELEBRATION + CAKE INTERACTION -->
+      <div id="page3" class="page page-wrapper">
+        <!-- Start screen (before reveal) -->
+        <div id="startScreenFinal" style="text-align: center">
+          <div class="journey-icon">🏆🎂🎈</div>
+          <div class="big-congrats">🎉 CONGRATULATIONS! 🎉</div>
+          <h1 class="greeting-title" style="font-size: 2.2rem">You've Reached a Beautiful Milestone</h1>
+          <div class="card-text">Let's celebrate with a magical cake</div>
+          <div class="reveal-btn-wrapper">
+            <button id="revealCakeBtn" class="nav-btn nav-btn-primary" style="font-size: 1.6rem; padding: 0.9rem 2.5rem;">🍰 REVEAL THE CAKE 🕯️</button>
+          </div>
+        </div>
+
+        <!-- CAKE SECTION (initially hidden) -->
+        <div id="cakeRealSection" style="display: none; text-align: center">
+          <div class="cake-celebration-container">
+            <div id="wishHeadline" class="wish-headline">
+              <div class="big-congrats" style="font-size: 2rem;">🎂 Make a Wish! 🎂</div>
+              <div class="card-text" style="font-size: 1rem;">Blow the candle to begin magic</div>
+            </div>
+
+            <div class="cake-visual-core">
+              <div class="candle-on-cake">
+                <div class="candle-premium" id="candleElement">
+                  <div class="candle-wax-drip"></div>
+                  <div class="candle-wick-real"></div>
+                  <!-- Natural flame: organic layered design -->
+                  <div id="flameNatural" class="flame-natural">
+                    <div class="flame-outer"></div>
+                    <div class="flame-mid"></div>
+                    <div class="flame-core"></div>
+                  </div>
+                  <div id="smokeEmitterZone" class="smoke-container"></div>
+                </div>
+              </div>
+
+              <div class="cake-showcase">
+                <div class="realistic-cake" id="cakeObject">
+                  <div class="cake-body">
+                    <div class="cake-texture"></div>
+                    <div class="cream-frosting"></div>
+                    <div class="frosting-drip" style="top: -8px; left: 25px; width: 20px; height: 38px"></div>
+                    <div class="frosting-drip" style="top: -10px; left: 95px; width: 18px; height: 36px"></div>
+                    <div class="frosting-drip" style="top: -6px; right: 35px; width: 19px; height: 37px"></div>
+                    <div class="sprinkle-real" style="top: 18px; left: 55px;"></div>
+                    <div class="sprinkle-real" style="top: 28px; left: 135px;"></div>
+                    <div class="sprinkle-real" style="top: 45px; left: 225px;"></div>
+                    <div class="sprinkle-real" style="top: 62px; left: 295px;"></div>
+                    <div class="chocolate-chip-real" style="top: 35px; left: 185px"></div>
+                    <div class="chocolate-chip-real" style="top: 68px; left: 105px"></div>
+                  </div>
+                  <div class="cake-stand-premium"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-area">
+              <div id="buttonContainer"></div>
+              <div id="messageBox" class="message-area"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GLOBAL NAVIGATION (hidden on page3 cake state but managed via JS) -->
+      <div class="nav-controls" id="navBar">
+        <button id="prevBtn" class="nav-btn">← Back</button>
+        <div class="dot-group">
+          <div class="page-dot" data-page="1"></div>
+          <div class="page-dot" data-page="2"></div>
+          <div class="page-dot" data-page="3"></div>
+        </div>
+        <button id="nextBtn" class="nav-btn nav-btn-primary">Forward →</button>
+      </div>
+      <footer>✨ Celebrate every step — your journey is extraordinary ✨</footer>
+    </div>
+  </div>
+
+  <div id="confettiContainer" class="confetti-wrapper"></div>
+  
+  <!-- Main Application Script (modular, industry-level separation) -->
+  <script src="app.js"></script>
+</body>
+</html>
